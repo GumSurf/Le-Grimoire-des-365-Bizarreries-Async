@@ -1,0 +1,14 @@
+{
+  "name": "Le Grimoire des 365 Bizarreries",
+  "short_name": "Le Grimoire",
+  "description": "Une surprise fantasy par jour pour Async pendant toute l’année 2027.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0614",
+  "theme_color": "#12091f",
+  "icons": [
+    {"src":"assets/favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

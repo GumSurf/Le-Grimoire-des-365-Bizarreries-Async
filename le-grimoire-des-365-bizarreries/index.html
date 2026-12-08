@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12091f">
+  <meta name="description" content="Le Grimoire des 365 Bizarreries d’Async — une surprise fantasy à découvrir chaque jour de 2027.">
+  <title>Le Grimoire des 365 Bizarreries — Async</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/gorgonzor.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#calendar">Aller au calendrier</a>
+
+  <div class="ambient-stars" aria-hidden="true"></div>
+  <header class="hero" id="home">
+    <nav class="topbar" aria-label="Navigation principale">
+      <a class="brand" href="#home" aria-label="Retour à l’accueil">
+        <span class="brand-rune">✦</span>
+        <span>Le Grimoire</span>
+      </a>
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" title="Activer ou couper les petits sons magiques">
+        <span aria-hidden="true">♪</span><span class="sound-label">Son</span>
+      </button>
+    </nav>
+
+    <div class="hero-content">
+      <section class="hero-copy" aria-labelledby="main-title">
+        <p class="eyebrow">Un cadeau de Secret Santa · Noël 2026</p>
+        <h1 id="main-title">Le Grimoire des<br><em>365 Bizarreries</em></h1>
+        <p class="hero-for">Pour <strong>Async</strong>, aventurière officielle</p>
+        <p class="hero-lead">Une année de quêtes inutiles, de savoirs improbables, de recettes suspectes et de magie franchement discutable.</p>
+
+        <div class="gorgonzor-quote hero-quote">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p id="hero-message">Salutations, Async. Je suis Gorgonzor, Seigneur des Flammes et des Produits Laitiers.</p>
+          <small>— Gorgonzor, terreur des plateaux de fromages</small>
+        </div>
+
+        <div class="hero-actions">
+          <a class="primary-button" id="enter-button" href="#calendar"><span>Ouvrir le grimoire</span><b aria-hidden="true">↘</b></a>
+          <p class="date-status" id="date-status" aria-live="polite">Première page le 1er janvier 2027</p>
+        </div>
+      </section>
+
+      <div class="mascot-stage" aria-label="Gorgonzor, dragon violet rondouillard gardant un plateau de fromages">
+        <div class="magic-orbit orbit-one" aria-hidden="true">✦</div>
+        <div class="magic-orbit orbit-two" aria-hidden="true">✧</div>
+        <picture>
+          <source srcset="assets/gorgonzor.webp" type="image/webp">
+          <img src="assets/gorgonzor.png" alt="Gorgonzor, dragon violet rondouillard aux cornes dorées, pose fièrement à côté d’un plateau de fromages." width="900" height="900">
+        </picture>
+        <div class="mascot-plaque"><span>Gorgonzor</span><small>Gardien autoproclamé</small></div>
+      </div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true"><span></span></div>
+  </header>
+
+  <main>
+    <section class="grimoire-section" id="calendar" aria-labelledby="calendar-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">365 parchemins · 1 par jour</p>
+          <h2 id="calendar-title">Les pages du Grimoire</h2>
+          <p>Les jours passés restent consultables. Le futur, lui, est protégé par un sort anti-triche et une quantité déraisonnable de cire dorée.</p>
+        </div>
+        <div class="progress-card" aria-label="Progression dans le calendrier">
+          <div class="progress-ring" id="progress-ring" style="--progress:0">
+            <span id="progress-value">0</span><small>/ 365</small>
+          </div>
+          <div><strong>Parchemins lus</strong><span id="progress-caption">L’aventure n’a pas encore commencé.</span></div>
+        </div>
+      </div>
+
+      <div class="controls" aria-label="Filtres du calendrier">
+        <label>
+          <span>Mois</span>
+          <select id="month-filter">
+            <option value="all">Toute l’année</option>
+            <option value="0">Janvier</option><option value="1">Février</option><option value="2">Mars</option>
+            <option value="3">Avril</option><option value="4">Mai</option><option value="5">Juin</option>
+            <option value="6">Juillet</option><option value="7">Août</option><option value="8">Septembre</option>
+            <option value="9">Octobre</option><option value="10">Novembre</option><option value="11">Décembre</option>
+          </select>
+        </label>
+        <label>
+          <span>Type de bizarrerie</span>
+          <select id="category-filter"><option value="all">Toutes les catégories</option></select>
+        </label>
+        <button class="today-button" id="today-button" type="button">✦ Aller à aujourd’hui</button>
+      </div>
+
+      <div class="legend" aria-label="Légende">
+        <span><i class="legend-dot available"></i> Accessible</span>
+        <span><i class="legend-dot today"></i> Aujourd’hui</span>
+        <span><i class="legend-dot locked"></i> Verrouillée</span>
+        <span><i class="legend-dot special"></i> Spéciale</span>
+      </div>
+
+      <div id="calendar-grid" class="calendar-months" aria-live="polite"></div>
+    </section>
+
+    <section class="rules-section" aria-labelledby="rules-title">
+      <div class="rules-card parchment-card">
+        <div class="rules-seal" aria-hidden="true">G</div>
+        <div>
+          <p class="eyebrow dark">Décret draconique n° 365</p>
+          <h2 id="rules-title">Les règles, selon Gorgonzor</h2>
+          <ol>
+            <li><span>01</span><p><strong>Une nouvelle case par jour.</strong> Elle se débloque à minuit, heure de Paris, du 1er janvier au 31 décembre 2027.</p></li>
+            <li><span>02</span><p><strong>Les pages passées restent ouvertes.</strong> Parfait pour retrouver une recette, une énigme ou un commentaire particulièrement brillant.</p></li>
+            <li><span>03</span><p><strong>Les pages futures restent scellées.</strong> Toute tentative de triche expose à une transformation temporaire en camembert.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" aria-labelledby="about-title">
+      <div class="about-dragon-mini" aria-hidden="true">🐉</div>
+      <p class="eyebrow">Le gardien du grimoire</p>
+      <h2 id="about-title">Qui est Gorgonzor ?</h2>
+      <div class="stats-grid">
+        <article><span>847 ans</span><p>dont environ 600 passés à faire une sieste stratégique</p></article>
+        <article><span>+99 fierté</span><p>–12 discrétion, surtout à proximité d’un buffet</p></article>
+        <article><span>Pouvoir rare</span><p>faire fondre le fromage à distance et nier toute implication</p></article>
+        <article><span>Devise</span><p>« Je ne suis pas gros, je stocke du mana. »</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Forgé avec de la magie, des miettes et beaucoup de violet pour <strong>Async</strong>.</p>
+    <p>2027 · Le Grimoire des 365 Bizarreries</p>
+  </footer>
+
+  <dialog class="surprise-modal" id="surprise-modal" aria-labelledby="modal-title">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Fermer la surprise">×</button>
+    <div class="modal-scroll">
+      <div class="modal-topline"><span id="modal-icon">✦</span><span id="modal-category">Bizarrerie</span><time id="modal-date"></time></div>
+      <p class="modal-day" id="modal-day">Jour 1 sur 365</p>
+      <h2 id="modal-title">Titre</h2>
+      <div class="modal-content" id="modal-content"></div>
+      <div class="modal-gorgonzor" id="modal-gorgonzor" hidden>
+        <img src="assets/gorgonzor.webp" alt="" width="120" height="120">
+        <div><strong>Gorgonzor intervient :</strong><p id="gorgonzor-line"></p></div>
+      </div>
+      <div class="modal-nav">
+        <button id="prev-day" type="button">← Page précédente</button>
+        <button id="next-day" type="button">Page suivante →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+  <noscript><div class="noscript">Ce grimoire a besoin de JavaScript pour ouvrir ses parchemins magiques.</div></noscript>
+  <script src="surprises.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
